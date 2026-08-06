@@ -26,6 +26,13 @@ function ProjectCard({ project, delay }) {
             <li key={i}>{f}</li>
           ))}
         </ul>
+        {project.certificate && (
+          <div className="project-certificate-link" style={{ marginTop: '16px' }}>
+            <a href={project.certificate} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '8px 16px', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+              <span>📜</span> Lihat Hak Cipta
+            </a>
+          </div>
+        )}
       </div>
 
       <div className="project-card-footer">

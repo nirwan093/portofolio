@@ -100,6 +100,7 @@ export const projects = [
     title: "Patient Journey IGD RS Hermina Pasteur Website",
     role: "Full-Stack Developer",
     description: "",
+    certificate: "/assets/hak-cipta-hermina.pdf",
     features: [
       "Membangun sistem informasi berbasis web secara menyeluruh (full-stack) untuk mengoptimalkan alur layanan pasien dan manajemen ketersediaan tempat tidur di Instalasi Gawat Darurat (IGD) RS Hermina Pasteur.",
       "Mengembangkan dashboard monitoring real-time menggunakan React.js sekaligus backend API menggunakan Node.js untuk mengatasi keterlambatan informasi antar bangsal IGD dan rawat inap, sehingga mengurangi penumpukan pasien.",
