@@ -11,6 +11,7 @@ export const personalInfo = {
   email: "nirwan.dinata093@gmail.com",
   phone: "https://wa.me/6282121485077",
   phoneDisplay: "+62 821-2148-5077",
+  contactFormKey: "63975da5-f950-458d-b224-eb6822880be1",
   university: "Telkom University",
   gpa: "3.29",
   maxGpa: "4.00",

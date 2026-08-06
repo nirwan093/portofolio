@@ -42,15 +42,38 @@ export default function Contact() {
   const headerRef = useScrollReveal();
   const leftRef = useScrollReveal();
   const rightRef = useScrollReveal();
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState(''); // '' | 'loading' | 'success' | 'error'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setStatus('loading');
+
+    const formData = new FormData(e.target);
+    formData.append('access_key', personalInfo.contactFormKey);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setStatus('success');
+        e.target.reset();
+      } else {
+        console.error('Error', data);
+        setStatus('error');
+      }
+    } catch (error) {
+      console.error('Error', error);
+      setStatus('error');
+    }
+
     setTimeout(() => {
-      setSubmitted(false);
-      e.target.reset();
-    }, 3000);
+      setStatus('');
+    }, 5000);
   };
 
   return (
@@ -113,9 +136,18 @@ export default function Contact() {
               <button
                 type="submit"
                 id="contact-submit-btn"
-                className={`btn-primary form-submit${submitted ? ' submitted' : ''}`}
+                className={`btn-primary form-submit ${status === 'success' ? 'submitted' : ''} ${status === 'error' ? 'error' : ''}`}
+                disabled={status === 'loading'}
               >
-                {submitted ? <><span>✓</span> Pesan Terkirim!</> : <><span>🚀</span> Kirim Pesan</>}
+                {status === 'loading' ? (
+                  <><span>⏳</span> Mengirim...</>
+                ) : status === 'success' ? (
+                  <><span>✓</span> Pesan Terkirim!</>
+                ) : status === 'error' ? (
+                  <><span>❌</span> Gagal Mengirim (Cek API Key)</>
+                ) : (
+                  <><span>🚀</span> Kirim Pesan</>
+                )}
               </button>
             </form>
           </div>
