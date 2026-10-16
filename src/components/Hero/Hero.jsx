@@ -31,10 +31,11 @@ export default function Hero() {
             </div>
 
             <p className="hero-desc">
-              Final-year Computer Engineering student di{' '}
-              <strong className="highlight">{personalInfo.university}</strong> dengan
-              passion di Software Development, Web Development, dan Cloud Computing.
-              Siap berkontribusi dan belajar di lingkungan profesional.
+              Computer Engineering graduate dari{' '}
+              <strong className="highlight">{personalInfo.university}</strong>{' '}
+              yang berspesialisasi di hardware, networking, dan digital forensics.
+              Berpengalaman dalam IT support, troubleshooting sistem, dan membangun web app
+              untuk instansi pemerintahan dan rumah sakit.
             </p>
 
             <div className="hero-actions">
@@ -69,7 +70,7 @@ export default function Hero() {
               {!imgError ? (
                 <img
                   src={personalInfo.photo}
-                  alt={`${personalInfo.name} - Fullstack Developer`}
+                  alt={`${personalInfo.name} - IT Support Specialist`}
                   className="hero-photo"
                   onError={() => setImgError(true)}
                 />

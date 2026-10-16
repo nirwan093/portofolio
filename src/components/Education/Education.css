@@ -57,3 +57,113 @@
   .edu-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
   .edu-icon { width: 48px; height: 48px; font-size: 1.4rem; }
 }
+
+/* ── Digital Forensics Coursework Card ── */
+.forensics-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  border-radius: var(--radius-xl);
+  padding: 32px 40px;
+  max-width: 800px;
+  margin-top: 20px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.forensics-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(20,184,166,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.forensics-card:hover {
+  border-color: rgba(20, 184, 166, 0.5);
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.12);
+  transform: translateY(-4px);
+}
+
+.forensics-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.forensics-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.forensics-icon {
+  font-size: 1.8rem;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(20,184,166,0.2), rgba(6,182,212,0.1));
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.forensics-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.forensics-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.forensics-grade-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 18px;
+  background: linear-gradient(135deg, rgba(20,184,166,0.2), rgba(6,182,212,0.15));
+  border: 1px solid rgba(20, 184, 166, 0.4);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2dd4bf;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.forensics-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forensics-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.forensics-highlights li::before {
+  content: '◆';
+  color: #2dd4bf;
+  font-size: 0.58rem;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+@media (max-width: 768px) {
+  .forensics-card { padding: 24px 20px; margin-top: 16px; }
+  .forensics-card-header { flex-direction: column; }
+  .forensics-grade-badge { align-self: flex-start; }
+}

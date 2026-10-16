@@ -49,7 +49,7 @@ export default function Experience() {
         <div className="section-header reveal" ref={headerRef}>
           <span className="section-label">Journey</span>
           <h2 className="section-title">Experience</h2>
-          <p className="section-subtitle">Pengalaman organisasi dan pencapaian profesional saya.</p>
+          <p className="section-subtitle">Pengalaman kerja, organisasi, dan pencapaian profesional saya.</p>
         </div>
 
         <div className="timeline">
