@@ -1,58 +1,24 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T08:25:00Z",
+  "generatedAt": "2026-12-30T09:05:00Z",
   "title": "Design System: Nirwan Dinata Portfolio",
   "extensions": {
     "colorMeta": {
-      "academic-maroon": {
-        "role": "primary",
-        "displayName": "Academic Maroon",
-        "canonical": "#8B1E32",
-        "tonalRamp": ["#2D0810", "#4A0E1A", "#6E1627", "#8B1E32", "#AD3A4F", "#CA6D7E", "#E6B4BE", "#F9ECEF"]
-      },
-      "cool-alabaster": {
-        "role": "neutral",
-        "displayName": "Cool Alabaster",
-        "canonical": "#F7F8FA",
-        "tonalRamp": ["#111827", "#1F2937", "#374151", "#4B5563", "#64748B", "#94A3B8", "#CBD5E1", "#F7F8FA"]
-      },
-      "paper-white": {
-        "role": "neutral",
-        "displayName": "Paper White",
-        "canonical": "#FFFFFF",
-        "tonalRamp": ["#111827", "#374151", "#4B5563", "#64748B", "#94A3B8", "#CBD5E1", "#EDF0F4", "#FFFFFF"]
-      },
-      "slate-ink": {
-        "role": "neutral",
-        "displayName": "Slate Ink",
-        "canonical": "#111827",
-        "tonalRamp": ["#090D16", "#111827", "#1F2937", "#374151", "#4B5563", "#64748B", "#94A3B8", "#E5E7EB"]
-      },
-      "status-success": {
-        "role": "semantic",
-        "displayName": "Clinical Forest",
-        "canonical": "#14532D",
-        "tonalRamp": ["#0A2E18", "#14532D", "#166534", "#15803D", "#22964C", "#5BB379", "#A8D5B8", "#E6F4EA"]
-      },
-      "status-error": {
-        "role": "semantic",
-        "displayName": "Alert Crimson",
-        "canonical": "#991B1B",
-        "tonalRamp": ["#450A0A", "#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#E56B6B", "#F5B5B5", "#FEE2E2"]
-      }
+      "obsidian-ground": { "role": "neutral", "displayName": "Obsidian Ground", "canonical": "#0B0D12", "tonalRamp": ["#06070B", "#0B0D12", "#131722", "#1A202F", "#202738", "#39435C", "#788296", "#CBD5E1"] },
+      "amber-gold": { "role": "primary", "displayName": "Amber Gold", "canonical": "#F59E0B", "tonalRamp": ["#2A1B14", "#451A03", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A"] },
+      "warm-copper": { "role": "primary", "displayName": "Warm Copper", "canonical": "#FB923C", "tonalRamp": ["#2C1409", "#431407", "#7C2D12", "#C2410C", "#EA580C", "#F97316", "#FB923C", "#FDBA74"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero name headline only." },
-      "headline": { "displayName": "Headline", "purpose": "Section h2 headings anchored by bottom hairline divider." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2 headings anchored by an amber-copper gradient hairline." },
       "title": { "displayName": "Title", "purpose": "Project, experience, skill category, and education h3 headings." },
       "body": { "displayName": "Body", "purpose": "Long-form narrative copy and expandable project technical bullets capped at 65ch." },
       "label": { "displayName": "Label & Mono", "purpose": "Wordmark, dates, domain tags, and tech stack chips with tabular numerals." }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Crisp deceleration for hover, border, and disclosure icon transitions." },
-      { "name": "duration-fast", "value": "160ms", "purpose": "Interactive color, border, and chevron rotation feedback." },
-      { "name": "duration-med", "value": "260ms", "purpose": "Back-to-top visibility transition." }
+      { "name": "obsidian-glide", "value": "26s-32s ease-in-out infinite alternate (transform: translate3d)", "purpose": "Slow GPU-composited dark gradient silk animation with reduced-motion and footer pause controls." },
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Crisp deceleration for hover, border, and disclosure transitions." }
     ],
     "breakpoints": [
       { "name": "mobile", "value": "480px" },
@@ -64,81 +30,37 @@
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary Gradient Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main call to action in Academic Maroon with 9.01:1 white text contrast.",
+      "description": "Amber Gold to Warm Copper modern gradient CTA with high-contrast dark espresso ink.",
       "html": "<button type=\"button\" class=\"ds-btn-primary\">Lihat Projects</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11.5px 22.4px; border-radius: 6px; border: 1.5px solid #8B1E32; background: #8B1E32; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: #6E1627; border-color: #6E1627; } .ds-btn-primary:focus-visible { outline: 2.5px solid #8B1E32; outline-offset: 3px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11.5px 22.4px; border-radius: 6px; border: 1.5px solid transparent; background: linear-gradient(135deg, #F59E0B 0%, #FB923C 100%); color: #140B02; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; } .ds-btn-primary:hover { background: linear-gradient(135deg, #FBBF24 0%, #FDBA74 100%); } .ds-btn-primary:focus-visible { outline: 2.5px solid #F59E0B; outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Button",
+      "name": "Secondary Dark Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Crisp bordered action button on paper white with 4.76:1 border contrast.",
+      "description": "Carbon Obsidian bordered action button with >=3.7:1 boundary contrast.",
       "html": "<button type=\"button\" class=\"ds-btn-secondary\">Hubungi Saya</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11.5px 22.4px; border-radius: 6px; border: 1.5px solid #64748B; background: #FFFFFF; color: #111827; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; } .ds-btn-secondary:hover { background: #F9ECEF; border-color: #8B1E32; color: #8B1E32; } .ds-btn-secondary:focus-visible { outline: 2.5px solid #8B1E32; outline-offset: 3px; }"
-    },
-    {
-      "name": "Tech Stack Chip",
-      "kind": "chip",
-      "refersTo": "chip-tech",
-      "description": "Compact monospace technology badge used in expandable project rows.",
-      "html": "<span class=\"ds-chip\">React.js</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 4px; background: #EDF0F4; border: 1px solid #CBD5E1; color: #374151; font-family: 'Spline Sans Mono', monospace; font-size: 12.5px; font-weight: 500; }"
-    },
-    {
-      "name": "Text Input Field",
-      "kind": "input",
-      "refersTo": "dossier-card",
-      "description": "Accessible form input with high-contrast boundary and maroon focus ring.",
-      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-email\">Email <span class=\"ds-req\">*</span></label><input id=\"ds-email\" class=\"ds-input\" type=\"email\" placeholder=\"email@example.com\" /></div>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: #111827; } .ds-req { color: #8B1E32; } .ds-input { min-height: 46px; padding: 11px 14px; border-radius: 6px; border: 1.5px solid #64748B; background: #FFFFFF; color: #111827; font-family: 'Source Sans 3', sans-serif; font-size: 16px; } .ds-input::placeholder { color: #4B5563; } .ds-input:focus-visible { border-color: #8B1E32; outline: 2.5px solid #8B1E32; outline-offset: 2px; }"
-    },
-    {
-      "name": "Navigation Bar",
-      "kind": "nav",
-      "refersTo": "dossier-card",
-      "description": "Sticky hairline navigation bar anchored by the ND. wordmark.",
-      "html": "<header class=\"ds-nav\"><a href=\"#hero\" class=\"ds-logo\">ND<span class=\"ds-dot\">.</span></a><div class=\"ds-nav-links\"><a href=\"#projects\" class=\"ds-link ds-link-active\">Projects</a><a href=\"#contact\" class=\"ds-link ds-link-cta\">Contact</a></div></header>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: #FFFFFF; border-bottom: 1px solid #CBD5E1; } .ds-logo { font-family: 'Spline Sans Mono', monospace; font-size: 20px; font-weight: 600; color: #111827; text-decoration: none; } .ds-dot { color: #8B1E32; } .ds-nav-links { display: flex; gap: 8px; align-items: center; } .ds-link { padding: 8px 14px; border-radius: 6px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #374151; text-decoration: none; } .ds-link-active { background: #F9ECEF; color: #8B1E32; border: 1px solid #D9A7B2; } .ds-link-cta { background: #8B1E32; color: #FFFFFF; }"
-    },
-    {
-      "name": "Expandable Project Dossier Row",
-      "kind": "custom",
-      "refersTo": "dossier-card",
-      "description": "Signature scannable project band with upfront domain, role, stack, proof action, and expandable 3-point breakdown.",
-      "html": "<article class=\"ds-row\"><div class=\"ds-row-meta\"><span class=\"ds-row-type\">Healthcare System</span><span class=\"ds-row-count\">3 poin detail</span></div><div class=\"ds-row-main\"><h3 class=\"ds-row-title\">Patient Journey IGD RS Hermina Pasteur Website</h3><p class=\"ds-row-role\">Full-Stack Developer | Registered Copyright Co-creator</p></div><button type=\"button\" class=\"ds-row-btn\">Lihat detail</button></article>",
-      "css": ".ds-row { display: grid; grid-template-columns: 160px 1fr auto; gap: 20px; align-items: start; padding: 20px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; } .ds-row-meta { display: flex; flex-direction: column; gap: 4px; } .ds-row-type { font-family: 'Spline Sans Mono', monospace; font-size: 12.5px; font-weight: 600; color: #8B1E32; } .ds-row-count { font-family: 'Spline Sans Mono', monospace; font-size: 12px; color: #4B5563; } .ds-row-title { margin: 0 0 4px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: #111827; } .ds-row-role { margin: 0; font-family: 'Source Sans 3', sans-serif; font-size: 15px; color: #4B5563; } .ds-row-btn { min-height: 44px; padding: 8px 15px; border-radius: 6px; border: 1.5px solid #64748B; background: #FFFFFF; color: #111827; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-row-btn:hover { background: #F9ECEF; border-color: #8B1E32; color: #8B1E32; }"
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11.5px 22.4px; border-radius: 6px; border: 1.5px solid #788296; background: #131722; color: #F3F4F6; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; } .ds-btn-secondary:hover { background: #2A1B14; border-color: #FBBF24; color: #FBBF24; }"
     }
   ],
   "narrative": {
-    "northStar": "Rekam Sistem: Clinical & Engineering Dossier",
-    "overview": "This visual system draws its discipline from clinical specification records, institutional engineering dossiers, and single-binary systems documentation. It rejects dark-mode neon developer templates, gradient typography, floating blur cards, and decorative particle canvases in favor of crisp architectural daylight surfaces that harmonize naturally with Nirwan Dinata's formal Telkom University maroon studio portrait.\n\nEvery section uses measured structural contrast, hairline dividers, and progressive disclosure so busy recruiters and clients can verify six shipped production systems, registered copyright proof, and contact channels within seconds across desktop, tablet, and mobile viewports.",
+    "northStar": "Carbon Obsidian & Warm Copper Dossier",
+    "overview": "Crafted per explicit user direction for a dark theme with an animated modern gradient background and effortless readability. Deep carbon obsidian surfaces (#0B0D12 and #131722) rest over slow GPU-composited diagonal silk-gradient layers (deep burgundy, warm bronze, and midnight slate) that echo Nirwan Dinata's maroon Telkom University studio portrait without resorting to purple-neon or cyan-on-dark AI clichés.",
     "keyCharacteristics": [
-      "Verified WCAG AA and AAA contrast across every ink, tag, input border, and interactive state.",
-      "Flat architectural hierarchy built from surface alternation (alabaster and paper white) and 1px hairline rules instead of soft drop shadows.",
-      "Single restrained brand accent (Academic Maroon) paired with neutral slate typography and tabular monospace metadata.",
-      "Progressive disclosure in the Projects dossier so all six systems remain scannable upfront and expandable on demand."
+      "Verified WCAG AA and AAA contrast on dark surfaces (16.26:1-17.66:1 primary ink, 10.95:1-12.05:1 body copy, 5.87:1-7.05:1 muted metadata, 8.60:1-9.07:1 dark ink on amber-copper gradient CTAs).",
+      "GPU-only animated diagonal gradient silk background (transform: translate3d) with prefers-reduced-motion support and a dedicated Jeda latar / Putar latar button in the footer.",
+      "Progressive disclosure in Featured Projects so all six shipped systems remain scannable upfront and expandable on demand."
     ],
-    "rules": [
-      { "name": "The Single-Accent Discipline Rule", "body": "Academic Maroon is the only brand color on the page; never introduce ad-hoc accent hues for individual cards or sections.", "section": "colors" },
-      { "name": "The Verified-Contrast Rule", "body": "Every text token must remain >=4.5:1 against its actual rendered surface, and every interactive input or button border must remain >=3:1 against its adjacent background.", "section": "colors" },
-      { "name": "The No-Kicker Rule", "body": "Never park uppercase tracked eyebrow labels above section headings; let the h2 and crisp bottom hairline divider anchor each section directly.", "section": "typography" },
-      { "name": "The Measure Cap Rule", "body": "Keep all multi-sentence body paragraphs and bullet lists within 58ch to 65ch across desktop and tablet viewports.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Declare structure with crisp 1px borders and tonal surface planes; never combine 1px borders with wide blurred drop shadows.", "section": "elevation" }
-    ],
+    "rules": [],
     "dos": [
-      "Do preserve the ND. wordmark with its Academic Maroon period and crisp monospace weight.",
-      "Do maintain >=44x44px hit areas and visible :focus-visible outlines on every link, button, and form control.",
-      "Do keep all body copy immediately visible at opacity: 1 and gate non-essential motion behind prefers-reduced-motion: no-preference.",
-      "Do use consistent 1.75px stroke inline SVGs with aria-hidden=\"true\" beside visible labels."
+      "Do keep color-scheme: dark and verified >=4.5:1 text / >=3:1 border contrast on all dark surfaces.",
+      "Do preserve ND. wordmark, >=44px touch targets, :focus-visible outlines, and expandable project rows."
     ],
     "donts": [
-      "Don't reintroduce gradient text, pulsing status dots, blinking fake terminal cursors, dark glows, or animated particle canvases.",
-      "Don't place uppercase eyebrow kickers above section h2 headings.",
-      "Don't use raw emoji glyphs as UI icons or stack decorative icon tiles above headings.",
-      "Don't fabricate metrics, testimonials, internal IPs/domains, credentials, or patient data."
+      "Don't use purple-blue or cyan-on-dark gradients, floating circular spotlight orbs, or one-sided border stripes on rounded cards."
     ]
   }
 }

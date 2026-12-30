@@ -1,37 +1,50 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Surface & Ground */
-  --bg-ground: #F7F8FA;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EDF0F4;
-  --bg-hover: #E5EAF0;
+  /* Carbon Obsidian Dark Surfaces */
+  --bg-ground: #0B0D12;
+  --bg-band-a: rgba(11, 13, 18, 0.44);
+  --bg-band-b: rgba(15, 18, 27, 0.72);
+  --bg-surface: #131722;
+  --bg-surface-translucent: rgba(19, 23, 34, 0.9);
+  --bg-raised: #1A202F;
+  --bg-subtle: #202738;
+  --bg-hover: #273045;
   --bg-portrait-mat: #E2E4E6;
 
-  /* Typography Ink */
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #4B5563;
+  /* High-Contrast Typography Ink (WCAG AA/AAA verified) */
+  --text-primary: #F3F4F6;
+  --text-secondary: #CBD5E1;
+  --text-muted: #9CA3AF;
 
-  /* Brand Accent (Academic Maroon aligned with studio portrait) */
-  --accent: #8B1E32;
-  --accent-hover: #6E1627;
-  --accent-tint: #F9ECEF;
-  --accent-border: #D9A7B2;
-  --on-accent: #FFFFFF;
+  /* Modern Gradient Accent (Amber Gold -> Warm Copper, aligned with maroon portrait) */
+  --accent-start: #F59E0B;
+  --accent-end: #FB923C;
+  --accent-gradient: linear-gradient(135deg, #F59E0B 0%, #FB923C 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #FBBF24 0%, #FDBA74 100%);
+  --accent-rule: linear-gradient(90deg, rgba(245, 158, 11, 0.72) 0%, rgba(251, 146, 60, 0.42) 34%, rgba(38, 45, 64, 0.95) 100%);
+  --accent: #FBBF24;
+  --accent-sky: #FDBA74;
+  --accent-tint: #2A1B14;
+  --accent-border: #78492A;
+  --on-accent: #140B02;
 
-  /* Borders & Rules */
-  --border-subtle: #CBD5E1;
-  --border-strong: #94A3B8;
-  --border-control: #64748B;
+  /* Borders & Interactive Control Outlines (>= 3.7:1 on surfaces) */
+  --border-subtle: #262D40;
+  --border-strong: #39435C;
+  --border-control: #788296;
 
-  /* Semantic Status */
-  --status-success: #14532D;
-  --status-success-bg: #E6F4EA;
-  --status-success-border: #86B796;
-  --status-error: #991B1B;
-  --status-error-bg: #FEE2E2;
-  --status-error-border: #E09191;
+  /* Semantic Status (Dark Mode WCAG AA/AAA verified) */
+  --status-success: #6EE7B7;
+  --status-success-bg: #0D2C22;
+  --status-success-border: #227355;
+  --status-success-solid: #34D399;
+  --status-success-on-solid: #052018;
+  --status-error: #FDA4AF;
+  --status-error-bg: #33131A;
+  --status-error-border: #9F3A4B;
+  --status-error-solid: #B91C1C;
+  --status-error-on-solid: #FFFFFF;
 
   /* Typography Families */
   --font-display: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -43,8 +56,8 @@
   --container-max: 1160px;
   --section-py: clamp(4.25rem, 7vw, 6.25rem);
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -62,6 +75,7 @@
 
 html {
   scroll-padding-top: calc(var(--nav-height) + 16px);
+  background-color: var(--bg-ground);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -83,7 +97,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-tint);
+  background-color: rgba(245, 158, 11, 0.3);
   color: var(--text-primary);
 }
 
@@ -101,10 +115,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--border-control);
 }
 
-/* Base interactive affordance & focus visibility */
+/* Base interactive affordance & high-contrast focus visibility */
 a[href],
 button:not(:disabled),
 summary,
@@ -120,11 +134,11 @@ textarea:disabled {
 }
 
 a {
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2.5px solid var(--accent);
+  outline: 2.5px solid var(--accent-start);
   outline-offset: 3px;
 }
 
@@ -164,10 +178,10 @@ li {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--on-accent);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
   text-decoration: none;
   border-radius: var(--radius-sm);
@@ -183,6 +197,7 @@ li {
 /* Layout containers */
 .content-wrapper {
   position: relative;
+  z-index: 1;
 }
 
 .container {
@@ -191,14 +206,24 @@ li {
   padding-inline: clamp(1rem, 3.5vw, 2rem);
 }
 
-/* Shared section headers (no decorative uppercase eyebrow kickers) */
+/* Shared section headers with modern gradient accent rule */
 .section-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent-rule);
 }
 
 .section-header-row {
@@ -235,25 +260,25 @@ li {
   padding: 0.72rem 1.4rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out),
+  transition: background var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--on-accent);
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid transparent;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-gradient-hover);
 }
 
 .btn-primary:active {
@@ -276,16 +301,7 @@ li {
   transform: translateY(1px);
 }
 
-/* Content stays immediately readable; optional subtle reveal only when motion is preferred */
-.reveal,
-.reveal-left,
-.reveal-right {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-
   .btn-primary:active,
   .btn-secondary:active {
     transform: none;

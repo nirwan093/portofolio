@@ -1,6 +1,6 @@
 .education-section {
   padding-block: var(--section-py);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-band-b);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -13,7 +13,7 @@
 
 .edu-card,
 .forensics-card {
-  background-color: var(--bg-ground);
+  background-color: var(--bg-surface-translucent);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.65rem;
@@ -34,6 +34,7 @@
   height: 34px;
   border-radius: var(--radius-sm);
   background-color: var(--accent-tint);
+  border: 1px solid var(--accent-border);
   color: var(--accent);
   flex-shrink: 0;
 }
@@ -176,7 +177,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--accent);
+  background: var(--accent-gradient);
 }
 
 @media (max-width: 920px) {

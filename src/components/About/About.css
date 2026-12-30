@@ -1,6 +1,6 @@
 .about-section {
   padding-block: var(--section-py);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-band-b);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -39,7 +39,7 @@
 }
 
 .about-dossier {
-  background-color: var(--bg-ground);
+  background-color: var(--bg-surface-translucent);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -100,7 +100,7 @@
   min-height: 36px;
   font-size: 0.975rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-sky);
   text-decoration: underline;
   text-decoration-color: var(--accent-border);
   overflow-wrap: anywhere;
@@ -109,8 +109,8 @@
 }
 
 .info-link:hover {
-  color: var(--accent-hover);
-  text-decoration-color: var(--accent-hover);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 @media (max-width: 880px) {

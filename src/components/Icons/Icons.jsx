@@ -184,3 +184,21 @@ export function IconAlert(props) {
     </svg>
   );
 }
+
+export function IconPause(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+  );
+}
+
+export function IconPlay(props) {
+  return (
+    <svg {...baseProps} {...props}>
+      <polygon points="6 4 20 12 6 20 6 4" />
+    </svg>
+  );
+}
+

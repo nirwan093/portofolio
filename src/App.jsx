@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import AmbientBackground from './components/AmbientBackground/AmbientBackground';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -10,11 +12,14 @@ import Footer from './components/Footer/Footer';
 import BackToTop from './components/BackToTop/BackToTop';
 
 export default function App() {
+  const [bgPaused, setBgPaused] = useState(false);
+
   return (
     <>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
+      <AmbientBackground paused={bgPaused} />
       <div className="content-wrapper">
         <Navbar />
         <main id="main-content">
@@ -26,7 +31,7 @@ export default function App() {
           <Education />
           <Contact />
         </main>
-        <Footer />
+        <Footer bgPaused={bgPaused} onToggleBg={() => setBgPaused((v) => !v)} />
       </div>
       <BackToTop />
     </>

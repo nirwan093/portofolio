@@ -3,7 +3,7 @@
   top: 0;
   z-index: 1000;
   height: var(--nav-height);
-  background-color: var(--bg-ground);
+  background-color: rgba(11, 13, 18, 0.72);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out);
@@ -11,7 +11,9 @@
 
 .site-header.scrolled,
 .site-header.menu-open {
-  background-color: var(--bg-surface);
+  background-color: rgba(11, 13, 18, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border-strong);
 }
 
@@ -81,19 +83,19 @@
 .nav-links a.nav-cta {
   margin-left: 0.35rem;
   padding-inline: 1.15rem;
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--on-accent);
-  border-color: var(--accent);
+  font-weight: 700;
+  border-color: transparent;
 }
 
 .nav-links a.nav-cta:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--accent-gradient-hover);
   color: var(--on-accent);
 }
 
 .nav-links a.nav-cta.active {
-  background-color: var(--accent-hover);
+  background: var(--accent-gradient-hover);
   color: var(--on-accent);
   border-color: var(--text-primary);
 }

@@ -10,7 +10,7 @@
   justify-content: center;
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   opacity: 0;
   visibility: hidden;

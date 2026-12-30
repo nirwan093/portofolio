@@ -1,6 +1,6 @@
 .contact-section {
   padding-block: var(--section-py);
-  background-color: var(--bg-ground);
+  background-color: var(--bg-band-a);
 }
 
 .contact-grid {
@@ -29,7 +29,7 @@
   flex-direction: column;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-translucent);
   overflow: hidden;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .contact-link:hover {
-  background-color: var(--bg-ground);
+  background-color: var(--bg-raised);
 }
 
 .contact-link-icon {
@@ -60,6 +60,7 @@
   height: 40px;
   border-radius: var(--radius-sm);
   background-color: var(--accent-tint);
+  border: 1px solid var(--accent-border);
   color: var(--accent);
   flex-shrink: 0;
 }
@@ -97,7 +98,7 @@
 
 /* Form */
 .contact-form-wrapper {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-translucent);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: clamp(1.35rem, 3vw, 2rem);
@@ -144,7 +145,7 @@
   width: 100%;
   min-height: 46px;
   padding: 0.7rem 0.9rem;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-raised);
   border: 1.5px solid var(--border-control);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
@@ -168,13 +169,13 @@
 
 .form-group input:hover,
 .form-group textarea:hover {
-  border-color: var(--text-primary);
+  border-color: var(--accent-sky);
 }
 
 .form-group input:focus-visible,
 .form-group textarea:focus-visible {
-  border-color: var(--accent);
-  outline: 2.5px solid var(--accent);
+  border-color: var(--accent-start);
+  outline: 2.5px solid var(--accent-start);
   outline-offset: 2px;
 }
 
@@ -201,15 +202,15 @@
 }
 
 .form-submit.submitted {
-  background-color: var(--status-success);
-  border-color: var(--status-success);
-  color: var(--on-accent);
+  background: var(--status-success-solid);
+  border-color: var(--status-success-solid);
+  color: var(--status-success-on-solid);
 }
 
 .form-submit.error {
-  background-color: var(--status-error);
-  border-color: var(--status-error);
-  color: var(--on-accent);
+  background: var(--status-error-solid);
+  border-color: var(--status-error-solid);
+  color: var(--status-error-on-solid);
 }
 
 .form-status-region {

@@ -1,7 +1,7 @@
 .hero-section {
   padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(3.5rem, 6vw, 5.5rem);
   border-bottom: 1px solid var(--border-subtle);
-  background-color: var(--bg-ground);
+  background-color: var(--bg-band-a);
 }
 
 .hero-grid {
@@ -140,7 +140,7 @@
   color: var(--text-muted);
 }
 
-/* Portrait framing aligned with bright studio maroon-blazer portrait */
+/* Portrait mounted cleanly inside dark obsidian card with full warm border */
 .hero-visual {
   display: flex;
   justify-content: flex-end;
@@ -149,8 +149,9 @@
 .hero-portrait-frame {
   width: 100%;
   max-width: 380px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  padding: 10px;
+  background-color: var(--bg-surface-translucent);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
@@ -158,6 +159,7 @@
 .hero-portrait-media {
   background-color: var(--bg-portrait-mat);
   aspect-ratio: 4 / 5;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -175,20 +177,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 3.5rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .hero-portrait-caption {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  padding: 0.9rem 1.1rem;
-  border-top: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
+  padding: 0.9rem 0.35rem 0.25rem;
 }
 
 .hero-caption-primary {
