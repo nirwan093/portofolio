@@ -1,62 +1,85 @@
-import { useScrollReveal, useSkillBarReveal } from '../../hooks/useScrollReveal';
 import { skillCategories } from '../../data/portfolio';
+import { stripLeadingEmoji } from '../../utils/text';
+import {
+  IconCpu,
+  IconGlobe,
+  IconSearch,
+  IconCode,
+  IconDatabase,
+  IconWrench,
+} from '../Icons/Icons';
 import './Skills.css';
 
-function SkillCategory({ category, delay }) {
-  const cardRef = useScrollReveal({ threshold: 0.15 });
-  const barRef = useSkillBarReveal();
+const CATEGORY_ICONS = {
+  'it-support': IconCpu,
+  networking: IconGlobe,
+  'digital-forensics': IconSearch,
+  webdev: IconCode,
+  'database-devops': IconDatabase,
+  'tools-languages': IconWrench,
+};
+
+function SkillCategory({ category }) {
+  const Icon = CATEGORY_ICONS[category.id] || IconCode;
 
   return (
-    <div
-      className="skill-category reveal"
-      ref={cardRef}
-      style={{ transitionDelay: `${delay * 100}ms` }}
-    >
-      <div className="skill-cat-title">
-        <span className="skill-cat-icon">{category.icon}</span>
-        {category.title}
+    <article className="skill-category">
+      <div className="skill-cat-header">
+        <span className="skill-cat-icon" aria-hidden="true">
+          <Icon width={18} height={18} />
+        </span>
+        <h3 className="skill-cat-title">{category.title}</h3>
       </div>
 
       {category.skills ? (
-        <div className="skill-list" ref={barRef}>
-          {category.skills.map((skill) => (
-            <div className="skill-item" key={skill.name}>
-              <div className="skill-item-header">
-                <span className="skill-name">{skill.name}</span>
-                <span className="skill-level">{skill.level}</span>
-              </div>
-              <div className="skill-bar">
-                <div className="skill-bar-fill" data-width={skill.width} />
-              </div>
-            </div>
-          ))}
-        </div>
+        <ul className="skill-list">
+          {category.skills.map((skill) => {
+            const levelKey = skill.level.toLowerCase();
+            return (
+              <li className="skill-item" key={skill.name}>
+                <div className="skill-item-header">
+                  <span className="skill-name">{skill.name}</span>
+                  <span className={`skill-level skill-level--${levelKey}`}>
+                    {skill.level}
+                  </span>
+                </div>
+                <div className="skill-bar" aria-hidden="true">
+                  <div
+                    className={`skill-bar-fill skill-bar-fill--${levelKey}`}
+                    style={{ width: `${skill.width}%` }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       ) : (
-        <div className="tech-tags">
+        <ul className="tech-tags">
           {category.tags.map((tag) => (
-            <span className="tech-tag" key={tag}>{tag}</span>
+            <li className="tech-tag" key={tag}>
+              {stripLeadingEmoji(tag)}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </article>
   );
 }
 
 export default function Skills() {
-  const headerRef = useScrollReveal();
-
   return (
-    <section id="skills" aria-label="Skills" className="skills-section">
+    <section id="skills" aria-labelledby="skills-heading" className="skills-section">
       <div className="container">
-        <div className="section-header reveal" ref={headerRef}>
-          <span className="section-label">Tech Stack</span>
-          <h2 className="section-title">Skills &amp; Technologies</h2>
-          <p className="section-subtitle">Teknologi dan tools yang saya kuasai dalam proses development.</p>
+        <div className="section-header">
+          <h2 id="skills-heading" className="section-title">Skills &amp; Technologies</h2>
+          <p className="section-subtitle">
+            Teknologi dan tools yang saya kuasai dalam proses development.
+          </p>
         </div>
 
         <div className="skills-grid">
-          {skillCategories.map((cat, i) => (
-            <SkillCategory key={cat.id} category={cat} delay={i} />
+          {skillCategories.map((cat) => (
+            <SkillCategory key={cat.id} category={cat} />
           ))}
         </div>
       </div>

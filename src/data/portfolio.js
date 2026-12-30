@@ -131,7 +131,7 @@ export const projects = [
     description: "",
     certificate: "/assets/hak-cipta-hermina.pdf",
     features: [
-      "Membangun sistem tracking pasien dan bed availability real-time menggunakan React.js dan Node.js untuk IGD RS Hermina Pasteur, mengurangi rata-rata Length of Stay pasien sebesar 41% (dari −70 hingga −41 menit) di seluruh 4.000+ kunjungan di unit Padma.",
+      "Membangun sistem tracking pasien dan bed availability real-time menggunakan React.js dan Node.js untuk IGD RS Hermina Pasteur, mengurangi rata-rata Length of Stay pasien sebesar 41% (dari ~70 menit hingga ~41 menit) di seluruh 4.000+ kunjungan di unit Padma.",
       "Mengembangkan dashboard monitoring real-time menggunakan React.js sekaligus backend API menggunakan Node.js untuk mengatasi keterlambatan informasi antar bangsal IGD dan rawat inap, sehingga mengurangi penumpukan pasien.",
       "Menyederhanakan proses pelacakan pasien dari triase hingga disposisi rawat inap dengan membuat antarmuka frontend yang responsif dan terintegrasi dengan sinkronisasi data sisi server yang andal. Karya ini telah didaftarkan sebagai Hak Cipta.",
     ],
@@ -149,6 +149,58 @@ export const projects = [
       "Berkoordinasi dengan kantor IT dinas (DISKOMINFOSAN), menjalankan QA testing, dan melakukan follow-up bug reporting. Load testing menunjukkan 50 pengguna concurrent dengan median response time 140 ms.",
     ],
     techStack: ["Django (Python)", "Vanilla JavaScript", "HTML", "CSS"],
+  },
+  {
+    id: "etiket",
+    type: "🏥 Healthcare IT System",
+    title: "Sistem E-Tiket Pelayanan & Pengembangan IT",
+    role: "Fullstack Web Developer - RS UIN Syarif Hidayatullah Jakarta",
+    description: "",
+    features: [
+      "Membangun aplikasi web helpdesk dan manajemen proyek pengembangan IT untuk pegawai serta tim IT rumah sakit guna memusatkan pelaporan gangguan, distribusi tugas, koordinasi penanganan, dan pemantauan jadwal pengembangan aplikasi.",
+      "Mengembangkan arsitektur full-stack React, Express, MySQL/MariaDB, dan Socket.IO dengan autentikasi JWT berbasis peran, live chat, auto-assignment tiket, notifikasi web push, analitik Recharts, timeline Gantt, ekspor Excel, serta integrasi data SIMRS dan E-KIN.",
+      "Merancang alur cetak Berita Acara bertanda tangan digital, Surat Rekomendasi hardware, dan alur QC pengembangan, dilengkapi pengamanan HTTP Helmet, rate limiting, automated testing, serta pipeline CI/CD GitHub Actions ke PM2.",
+    ],
+    techStack: ["React", "Node.js", "Express", "MySQL / MariaDB", "Socket.IO"],
+  },
+  {
+    id: "rsuin-itam",
+    type: "🏥 Healthcare System",
+    title: "RS UIN IT Assets Management (RSUIN ITAM)",
+    role: "Fullstack Web Developer - RS UIN Syarif Hidayatullah Jakarta",
+    description: "",
+    features: [
+      "Membangun aplikasi web manajemen aset IT terpusat bagi tim IT RS UIN Syarif Hidayatullah Jakarta untuk mendata PC, printer, dan stok sparepart beserta lokasi aktual ruangan, mutasi, serta riwayat perawatan.",
+      "Mengembangkan arsitektur full-stack React, Express, dan MySQL dengan integrasi WebSocket MeshCentral, update real-time SSE, transaksi database atomik, autentikasi cookie HttpOnly, visualisasi dashboard Recharts, cetak label QR, serta impor-ekspor Excel.",
+      "Menyederhanakan pencatatan mutasi massal, deteksi perubahan hardware otomatis, dan kontrol stok sparepart melalui antarmuka responsif, didukung automated testing API dan unit serta pipeline CI/CD GitHub Actions.",
+    ],
+    techStack: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
+  },
+  {
+    id: "portal-rsuin",
+    type: "🏥 Healthcare Portal",
+    title: "Portal Terpadu Website Internal RS UIN Syarif Hidayatullah Jakarta",
+    role: "Fullstack Web Developer - RS UIN Syarif Hidayatullah Jakarta",
+    description: "",
+    features: [
+      "Membangun portal direktori website internal tanpa login untuk pegawai RS UIN Syarif Hidayatullah Jakarta guna memusatkan akses layanan klinis, operasional IT, serta manajemen dan mutu dalam satu halaman.",
+      "Mengembangkan arsitektur tanpa database dengan Go, Gin, dan go:embed sebagai single binary yang memuat ulang konfigurasi JSON eksternal secara thread-safe, dilengkapi background health-check paralel serta antarmuka React, Vite, dan Tailwind CSS.",
+      "Merancang pencarian instan ber-shortcut keyboard, fitur favorit berbasis localStorage, pustaka ikon SVG duotone custom, pengumuman dinamis, serta unit test Go untuk validasi hot-reload, REST API read-only, health-check, dan SPA routing.",
+    ],
+    techStack: ["Go", "Gin", "React", "Tailwind CSS", "Vite"],
+  },
+  {
+    id: "swd",
+    type: "🚗 Automotive Operations",
+    title: "SWD (Speed Wash Detailing) - Sistem Operasional Salon & Cuci Mobil",
+    role: "Fullstack Web Developer - Permintaan Klien",
+    description: "",
+    features: [
+      "Membangun aplikasi web mobile-first untuk operasional salon dan cuci mobil SWD (Speed Wash Detailing) guna mencatat antrean pengerjaan, dokumentasi foto Before/After, serta melacak riwayat layanan kendaraan berdasarkan nomor polisi.",
+      "Mengembangkan REST API Go (Gin, GORM, MySQL/MariaDB) dan antarmuka React dengan Tailwind CSS, mencakup RBAC Superadmin/User, autentikasi JWT HttpOnly cookie, proteksi CSRF, validasi upload gambar, serta export riwayat Excel.",
+      "Menyederhanakan pencatatan workshop lewat input NOPOL tiga kolom, kompresi foto kamera di browser, dan filter riwayat, dilengkapi unit test backend Go serta deployment otomatis dengan GitHub Actions dan Caddy.",
+    ],
+    techStack: ["Go (Gin)", "React", "Tailwind CSS", "MySQL", "GitHub Actions"],
   },
 ];
 
@@ -188,7 +240,7 @@ export const experiences = [
       "Membangun sistem tracking pasien dan manajemen ketersediaan tempat tidur real-time untuk IGD RS Hermina Pasteur.",
     items: [
       "Membangun sistem tracking pasien dan bed availability real-time menggunakan React.js dan Node.js untuk IGD RS Hermina Pasteur.",
-      "Mengurangi rata-rata Length of Stay pasien sebesar 41% (dari −70 hingga −41 menit) di seluruh 4.000+ kunjungan di unit Padma.",
+      "Mengurangi rata-rata Length of Stay pasien sebesar 41% (dari ~70 menit hingga ~41 menit) di seluruh 4.000+ kunjungan di unit Padma.",
       "Karya ini telah didaftarkan sebagai Hak Cipta (Copyright Co-creator).",
     ],
     achievements: [],

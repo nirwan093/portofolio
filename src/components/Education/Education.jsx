@@ -1,54 +1,66 @@
-import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { education, forensicsCourse } from '../../data/portfolio';
+import { IconGraduation, IconSearch } from '../Icons/Icons';
 import './Education.css';
 
 export default function Education() {
-  const headerRef = useScrollReveal();
-  const cardRef = useScrollReveal();
-  const forensicsRef = useScrollReveal();
-
   return (
-    <section id="education" aria-label="Education" className="education-section">
+    <section id="education" aria-labelledby="education-heading" className="education-section">
       <div className="container">
-        <div className="section-header reveal" ref={headerRef}>
-          <span className="section-label">Background</span>
-          <h2 className="section-title">Education</h2>
-          <p className="section-subtitle">Latar belakang pendidikan formal dan pencapaian akademik saya.</p>
+        <div className="section-header">
+          <h2 id="education-heading" className="section-title">Education</h2>
+          <p className="section-subtitle">
+            Latar belakang pendidikan formal dan pencapaian akademik saya.
+          </p>
         </div>
 
-        <div className="edu-card reveal" ref={cardRef}>
-          <div className="edu-icon">{education.icon}</div>
-          <div>
-            <div className="edu-university">{education.university}</div>
-            <div className="edu-degree">{education.degree}</div>
-            <div className="edu-period">{education.period}</div>
-            <div className="edu-details">
-              {education.details.map((d) => (
-                <span className="edu-detail-chip" key={d.label}>
-                  {d.label}: <strong>{d.value}</strong>
+        <div className="education-grid">
+          <article className="edu-card">
+            <div className="edu-card-top">
+              <div className="edu-heading-row">
+                <span className="edu-icon-badge" aria-hidden="true">
+                  <IconGraduation width={18} height={18} />
                 </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Digital Forensics Coursework Card */}
-        <div className="forensics-card reveal" ref={forensicsRef}>
-          <div className="forensics-card-header">
-            <div className="forensics-card-title-wrap">
-              <span className="forensics-icon">🔍</span>
-              <div>
-                <div className="forensics-title">{forensicsCourse.title}</div>
-                <div className="forensics-meta">{forensicsCourse.institution} &nbsp;·&nbsp; {forensicsCourse.period}</div>
+                <h3 className="edu-university">{education.university}</h3>
               </div>
+              <p className="edu-degree">{education.degree}</p>
+              <p className="edu-period">{education.period}</p>
             </div>
-            <span className="forensics-grade-badge">{forensicsCourse.grade}</span>
-          </div>
-          <ul className="forensics-highlights">
-            {forensicsCourse.highlights.map((h, i) => (
-              <li key={i}>{h}</li>
-            ))}
-          </ul>
+
+            <dl className="edu-details">
+              {education.details.map((d) => (
+                <div className="edu-detail-row" key={d.label}>
+                  <dt className="edu-detail-label">{d.label}</dt>
+                  <dd className="edu-detail-value">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+
+          <article className="forensics-card">
+            <div className="forensics-card-header">
+              <div className="forensics-heading-group">
+                <div className="edu-heading-row">
+                  <span className="edu-icon-badge" aria-hidden="true">
+                    <IconSearch width={18} height={18} />
+                  </span>
+                  <h3 className="forensics-title">{forensicsCourse.title}</h3>
+                </div>
+                <p className="forensics-meta">
+                  <span>{forensicsCourse.institution}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{forensicsCourse.period}</span>
+                </p>
+              </div>
+
+              <span className="forensics-grade-badge">{forensicsCourse.grade}</span>
+            </div>
+
+            <ul className="forensics-highlights">
+              {forensicsCourse.highlights.map((highlight, index) => (
+                <li key={index}>{highlight}</li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>

@@ -1,60 +1,55 @@
-import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { experiences } from '../../data/portfolio';
+import { stripLeadingEmoji } from '../../utils/text';
 import './Experience.css';
 
-function TimelineItem({ exp, delay }) {
-  const ref = useScrollReveal();
-
+function ExperienceRow({ exp }) {
   return (
-    <div
-      className="timeline-item reveal"
-      ref={ref}
-      style={{ transitionDelay: `${delay * 120}ms` }}
-    >
-      <div className="timeline-dot" aria-hidden="true" />
-      <div className="timeline-card">
-        <div className="timeline-header">
-          <span className="timeline-role">{exp.role}</span>
-          <span className="timeline-period">{exp.period}</span>
-        </div>
-        <div className="timeline-org">{exp.org}</div>
-        <div className="timeline-desc">
-          {exp.description}
-          {exp.items.length > 0 && (
-            <ul>
-              {exp.items.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {exp.achievements.length > 0 && (
-          <div className="achievement-tags">
-            {exp.achievements.map((ach, i) => (
-              <span className="achievement-tag" key={i}>{ach}</span>
+    <article className="exp-row">
+      <div className="exp-meta">
+        <span className="exp-period">{exp.period}</span>
+        <span className="exp-org">{stripLeadingEmoji(exp.org)}</span>
+      </div>
+
+      <div className="exp-body">
+        <h3 className="exp-role">{exp.role}</h3>
+        <p className="exp-desc">{exp.description}</p>
+
+        {exp.items.length > 0 && (
+          <ul className="exp-items">
+            {exp.items.map((item, index) => (
+              <li key={index}>{item}</li>
             ))}
-          </div>
+          </ul>
+        )}
+
+        {exp.achievements.length > 0 && (
+          <ul className="achievement-tags" aria-label={`Achievements for ${exp.role}`}>
+            {exp.achievements.map((ach, index) => (
+              <li className="achievement-tag" key={index}>
+                {stripLeadingEmoji(ach)}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function Experience() {
-  const headerRef = useScrollReveal();
-
   return (
-    <section id="experience" aria-label="Experience" className="experience-section">
+    <section id="experience" aria-labelledby="experience-heading" className="experience-section">
       <div className="container">
-        <div className="section-header reveal" ref={headerRef}>
-          <span className="section-label">Journey</span>
-          <h2 className="section-title">Experience</h2>
-          <p className="section-subtitle">Pengalaman kerja, organisasi, dan pencapaian profesional saya.</p>
+        <div className="section-header">
+          <h2 id="experience-heading" className="section-title">Experience</h2>
+          <p className="section-subtitle">
+            Pengalaman kerja, organisasi, dan pencapaian profesional saya.
+          </p>
         </div>
 
-        <div className="timeline">
-          {experiences.map((exp, i) => (
-            <TimelineItem key={exp.id} exp={exp} delay={i} />
+        <div className="exp-ledger">
+          {experiences.map((exp) => (
+            <ExperienceRow key={exp.id} exp={exp} />
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTypingEffect } from '../../hooks/useTypingEffect';
-import { personalInfo, stats } from '../../data/portfolio';
+import { personalInfo, stats, typedPhrases } from '../../data/portfolio';
+import { IconMail } from '../Icons/Icons';
 import './Hero.css';
 
 export default function Hero() {
@@ -11,28 +12,27 @@ export default function Hero() {
     <section id="hero" aria-label="Hero section" className="hero-section">
       <div className="container">
         <div className="hero-grid">
-
-          {/* ── Left: Text Content ── */}
           <div className="hero-content">
-            <div className="hero-badge">
-              <span className="dot" />
-              Open to Work &amp; Opportunities
+            <div className="hero-status">
+              <span className="hero-status-dot" aria-hidden="true" />
+              <span>Open to Work &amp; Opportunities</span>
             </div>
 
             <h1 className="hero-name">
-              Hi, I&apos;m<br />
-              <span>{personalInfo.name}</span>
+              <span className="hero-greeting">Hi, I&apos;m </span>
+              <span className="hero-fullname">{personalInfo.name}</span>
             </h1>
 
-            <div className="hero-title-wrapper">
-              <span className="prefix">~/me $</span>
-              <span className="typed-display">{displayText}</span>
-              <span className="cursor" aria-hidden="true" />
+            <div className="hero-role-bar">
+              <span className="sr-only">{typedPhrases.join(', ')}</span>
+              <span className="hero-role-live" aria-hidden="true">
+                {displayText}
+              </span>
             </div>
 
             <p className="hero-desc">
               Computer Engineering graduate dari{' '}
-              <strong className="highlight">{personalInfo.university}</strong>{' '}
+              <strong className="hero-highlight">{personalInfo.university}</strong>{' '}
               yang berspesialisasi di hardware, networking, dan digital forensics.
               Berpengalaman dalam IT support, troubleshooting sistem, dan membangun web app
               untuk instansi pemerintahan dan rumah sakit.
@@ -40,63 +40,53 @@ export default function Hero() {
 
             <div className="hero-actions">
               <a href="#projects" className="btn-primary">
-                <span>🚀</span> Lihat Projects
+                <span>Lihat Projects</span>
               </a>
               <a href="#contact" className="btn-secondary">
-                <span>📩</span> Hubungi Saya
+                <IconMail width={17} height={17} />
+                <span>Hubungi Saya</span>
               </a>
             </div>
 
-            <div className="hero-stats">
+            <dl className="hero-stats">
               {stats.map((s) => (
                 <div className="stat-item" key={s.label}>
-                  <span className="stat-number">
-                    {s.decimals
-                      ? s.value.toFixed(s.decimals)
-                      : s.value}
+                  <dt className="stat-label">{s.label}</dt>
+                  <dd className="stat-number">
+                    {s.decimals ? s.value.toFixed(s.decimals) : s.value}
                     {s.suffix}
-                  </span>
-                  <span className="stat-label">{s.label}</span>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          {/* ── Right: Photo Visual ── */}
           <div className="hero-visual">
-            <div className="hero-photo-container">
-              <div className="hero-photo-ring" aria-hidden="true" />
-              <div className="hero-photo-ring-inner" aria-hidden="true" />
-              {!imgError ? (
-                <img
-                  src={personalInfo.photo}
-                  alt={`${personalInfo.name} - IT Support Specialist`}
-                  className="hero-photo"
-                  onError={() => setImgError(true)}
-                />
-              ) : (
-                <div className="hero-photo-placeholder">{personalInfo.initials}</div>
-              )}
-            </div>
-
-            {/* Floating cards */}
-            <div className="hero-float-card float-card-1">
-              <div className="float-icon">⚛️</div>
-              <div className="float-info">
-                <strong>React.js</strong>
-                <span>Advanced</span>
+            <figure className="hero-portrait-frame">
+              <div className="hero-portrait-media">
+                {!imgError ? (
+                  <img
+                    src={personalInfo.photo}
+                    alt={`${personalInfo.name} - IT Support Specialist`}
+                    className="hero-photo"
+                    width="420"
+                    height="525"
+                    fetchPriority="high"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                  />
+                ) : (
+                  <div className="hero-photo-placeholder">{personalInfo.initials}</div>
+                )}
               </div>
-            </div>
-
-            <div className="hero-float-card float-card-2">
-              <div className="float-icon">🎓</div>
-              <div className="float-info">
-                <strong>GPA {personalInfo.gpa} / {personalInfo.maxGpa}</strong>
-                <span>{personalInfo.university}</span>
-              </div>
-            </div>
+              <figcaption className="hero-portrait-caption">
+                <span className="hero-caption-primary">React.js (Advanced)</span>
+                <span className="hero-caption-secondary">
+                  GPA {personalInfo.gpa} / {personalInfo.maxGpa}, {personalInfo.university}
+                </span>
+              </figcaption>
+            </figure>
           </div>
-
         </div>
       </div>
     </section>

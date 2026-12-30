@@ -1,55 +1,94 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { IconArrowUp } from '../Icons/Icons';
 import './BackToTop.css';
 
+const RADIUS = 20;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
 export default function BackToTop() {
-  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
+  const circleRef = useRef(null);
+  const rafRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const update = () => {
+      rafRef.current = null;
       const scrolled = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? scrolled / total : 0);
-      setVisible(scrolled > 300);
+      const ratio = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : 0;
+
+      if (circleRef.current) {
+        circleRef.current.style.strokeDashoffset = String(
+          CIRCUMFERENCE - ratio * CIRCUMFERENCE
+        );
+      }
+
+      setVisible((prev) => {
+        const next = scrolled > 320;
+        return prev === next ? prev : next;
+      });
     };
 
+    const handleScroll = () => {
+      if (rafRef.current === null) {
+        rafRef.current = window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  const radius = 18;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - progress * circumference;
+  const scrollToTop = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
 
   return (
     <button
+      type="button"
       className={`back-to-top${visible ? ' visible' : ''}`}
       onClick={scrollToTop}
       aria-label="Back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
     >
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" />
+      <svg
+        className="back-to-top-ring"
+        width="48"
+        height="48"
+        viewBox="0 0 48 48"
+        aria-hidden="true"
+      >
         <circle
-          cx="22" cy="22" r={radius}
+          cx="24"
+          cy="24"
+          r={RADIUS}
           fill="none"
-          stroke="url(#progressGrad)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={offset}
-          transform="rotate(-90 22 22)"
-          style={{ transition: 'stroke-dashoffset 0.2s ease' }}
+          stroke="var(--border-subtle)"
+          strokeWidth="2.5"
         />
-        <defs>
-          <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a855f7" />
-            <stop offset="100%" stopColor="#60a5fa" />
-          </linearGradient>
-        </defs>
-        <text x="22" y="27" textAnchor="middle" fontSize="12" fill="#a855f7">↑</text>
+        <circle
+          ref={circleRef}
+          cx="24"
+          cy="24"
+          r={RADIUS}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={`${CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+          strokeDashoffset={CIRCUMFERENCE}
+          transform="rotate(-90 24 24)"
+        />
       </svg>
+      <span className="back-to-top-icon" aria-hidden="true">
+        <IconArrowUp width={18} height={18} />
+      </span>
     </button>
   );
 }

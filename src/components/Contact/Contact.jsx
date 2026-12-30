@@ -1,13 +1,21 @@
-import { useState } from 'react';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { useState, useRef, useEffect } from 'react';
 import { personalInfo } from '../../data/portfolio';
+import {
+  IconMail,
+  IconPhone,
+  IconLinkedin,
+  IconGithub,
+  IconArrowUpRight,
+  IconCheck,
+  IconAlert,
+} from '../Icons/Icons';
 import './Contact.css';
 
 const CONTACT_LINKS = [
   {
     id: 'email',
     href: `mailto:${personalInfo.email}`,
-    icon: '📧',
+    Icon: IconMail,
     label: 'Email',
     value: personalInfo.email,
     external: false,
@@ -15,7 +23,7 @@ const CONTACT_LINKS = [
   {
     id: 'phone',
     href: personalInfo.phone,
-    icon: '📱',
+    Icon: IconPhone,
     label: 'Phone / WhatsApp',
     value: personalInfo.phoneDisplay,
     external: true,
@@ -23,7 +31,7 @@ const CONTACT_LINKS = [
   {
     id: 'linkedin',
     href: personalInfo.linkedin,
-    icon: '💼',
+    Icon: IconLinkedin,
     label: 'LinkedIn',
     value: personalInfo.linkedin.replace('https://', ''),
     external: true,
@@ -31,24 +39,78 @@ const CONTACT_LINKS = [
   {
     id: 'github',
     href: personalInfo.github,
-    icon: '🐙',
+    Icon: IconGithub,
     label: 'GitHub',
     value: personalInfo.github.replace('https://', ''),
     external: true,
   },
 ];
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function Contact() {
-  const headerRef = useScrollReveal();
-  const leftRef = useScrollReveal();
-  const rightRef = useScrollReveal();
   const [status, setStatus] = useState(''); // '' | 'loading' | 'success' | 'error'
+  const [errors, setErrors] = useState({});
+  const formRef = useRef(null);
+  const resetTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
+
+  const clearFieldError = (fieldName) => {
+    setErrors((prev) => {
+      if (!prev[fieldName]) return prev;
+      const next = { ...prev };
+      delete next[fieldName];
+      return next;
+    });
+    if (status === 'error') setStatus('');
+  };
+
+  const validateForm = (formElement) => {
+    const formData = new FormData(formElement);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const nextErrors = {};
+    if (!name) {
+      nextErrors.name = 'Mohon isi nama Anda.';
+    }
+    if (!email) {
+      nextErrors.email = 'Mohon isi alamat email Anda.';
+    } else if (!EMAIL_PATTERN.test(email)) {
+      nextErrors.email = 'Format alamat email belum valid.';
+    }
+    if (!message) {
+      nextErrors.message = 'Mohon tuliskan pesan Anda terlebih dahulu.';
+    }
+
+    return { nextErrors, formData };
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('loading');
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
 
-    const formData = new FormData(e.target);
+    const { nextErrors, formData } = validateForm(e.currentTarget);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setStatus('');
+      const firstInvalidName = Object.keys(nextErrors)[0];
+      const firstInvalidEl = formRef.current?.querySelector(`[name="${firstInvalidName}"]`);
+      firstInvalidEl?.focus();
+      return;
+    }
+
+    setErrors({});
+    setStatus('loading');
     formData.append('access_key', personalInfo.contactFormKey);
 
     try {
@@ -61,94 +123,188 @@ export default function Contact() {
 
       if (data.success) {
         setStatus('success');
-        e.target.reset();
+        e.currentTarget.reset();
+        resetTimerRef.current = setTimeout(() => {
+          setStatus('');
+        }, 8000);
       } else {
-        console.error('Error', data);
         setStatus('error');
       }
-    } catch (error) {
-      console.error('Error', error);
+    } catch {
       setStatus('error');
     }
-
-    setTimeout(() => {
-      setStatus('');
-    }, 5000);
   };
 
   return (
-    <section id="contact" aria-label="Contact" className="contact-section">
+    <section id="contact" aria-labelledby="contact-heading" className="contact-section">
       <div className="container">
-        <div className="section-header reveal" ref={headerRef}>
-          <span className="section-label">Get In Touch</span>
-          <h2 className="section-title">Let&apos;s Connect!</h2>
-          <p className="section-subtitle">Terbuka untuk peluang baru, kolaborasi, dan diskusi menarik.</p>
+        <div className="section-header">
+          <h2 id="contact-heading" className="section-title">Let&apos;s Connect!</h2>
+          <p className="section-subtitle">
+            Terbuka untuk peluang baru, kolaborasi, dan diskusi menarik.
+          </p>
         </div>
 
         <div className="contact-grid">
-          {/* Left */}
-          <div className="contact-info reveal reveal-left" ref={leftRef}>
+          <div className="contact-info">
             <p className="contact-desc">
               Apakah kamu memiliki project menarik, peluang internship, atau sekadar ingin ngobrol tentang teknologi? Jangan ragu untuk menghubungi saya! Saya akan merespons secepat mungkin.
             </p>
 
             <div className="contact-links">
-              {CONTACT_LINKS.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  className="contact-link"
-                  id={`contact-${link.id}-link`}
-                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <div className="contact-link-icon">{link.icon}</div>
-                  <div className="contact-link-info">
-                    <strong>{link.label}</strong>
-                    <span>{link.value}</span>
-                  </div>
-                </a>
-              ))}
+              {CONTACT_LINKS.map((link) => {
+                const Icon = link.Icon;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    className="contact-link"
+                    id={`contact-${link.id}-link`}
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span className="contact-link-icon" aria-hidden="true">
+                      <Icon width={19} height={19} />
+                    </span>
+                    <div className="contact-link-info">
+                      <strong>{link.label}</strong>
+                      <span>{link.value}</span>
+                    </div>
+                    {link.external && (
+                      <IconArrowUpRight className="contact-link-arrow" width={16} height={16} />
+                    )}
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right: Form */}
-          <div className="contact-form-wrapper reveal reveal-right" ref={rightRef}>
-            <div className="form-title">Kirim Pesan</div>
-            <form id="contact-form" onSubmit={handleSubmit} noValidate>
+          <div className="contact-form-wrapper">
+            <h3 className="form-title">Kirim Pesan</h3>
+            <form ref={formRef} id="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-grid">
                 <div className="form-group">
-                  <label htmlFor="contact-name">Nama</label>
-                  <input type="text" id="contact-name" name="name" placeholder="Nama kamu" required />
+                  <label htmlFor="contact-name">
+                    Nama <span className="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Nama kamu"
+                    required
+                    aria-invalid={errors.name ? 'true' : undefined}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    onChange={() => clearFieldError('name')}
+                  />
+                  {errors.name && (
+                    <p id="contact-name-error" className="field-error" role="alert">
+                      <IconAlert width={15} height={15} />
+                      <span>{errors.name}</span>
+                    </p>
+                  )}
                 </div>
+
                 <div className="form-group">
-                  <label htmlFor="contact-email">Email</label>
-                  <input type="email" id="contact-email" name="email" placeholder="email@example.com" required />
+                  <label htmlFor="contact-email">
+                    Email <span className="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder="email@example.com"
+                    required
+                    aria-invalid={errors.email ? 'true' : undefined}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    onChange={() => clearFieldError('email')}
+                  />
+                  {errors.email && (
+                    <p id="contact-email-error" className="field-error" role="alert">
+                      <IconAlert width={15} height={15} />
+                      <span>{errors.email}</span>
+                    </p>
+                  )}
                 </div>
+
                 <div className="form-group full-width">
                   <label htmlFor="contact-subject">Subjek</label>
-                  <input type="text" id="contact-subject" name="subject" placeholder="Tentang apa pesannya?" />
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="Tentang apa pesannya?"
+                  />
                 </div>
+
                 <div className="form-group full-width">
-                  <label htmlFor="contact-message">Pesan</label>
-                  <textarea id="contact-message" name="message" rows="5" placeholder="Tuliskan pesanmu di sini..." required />
+                  <label htmlFor="contact-message">
+                    Pesan <span className="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder="Tuliskan pesanmu di sini..."
+                    required
+                    aria-invalid={errors.message ? 'true' : undefined}
+                    aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                    onChange={() => clearFieldError('message')}
+                  />
+                  {errors.message && (
+                    <p id="contact-message-error" className="field-error" role="alert">
+                      <IconAlert width={15} height={15} />
+                      <span>{errors.message}</span>
+                    </p>
+                  )}
                 </div>
               </div>
+
               <button
                 type="submit"
                 id="contact-submit-btn"
-                className={`btn-primary form-submit ${status === 'success' ? 'submitted' : ''} ${status === 'error' ? 'error' : ''}`}
+                className={`btn-primary form-submit${status === 'success' ? ' submitted' : ''}${status === 'error' ? ' error' : ''}`}
                 disabled={status === 'loading'}
               >
                 {status === 'loading' ? (
-                  <><span>⏳</span> Mengirim...</>
+                  <span>Mengirim...</span>
                 ) : status === 'success' ? (
-                  <><span>✓</span> Pesan Terkirim!</>
+                  <>
+                    <IconCheck width={18} height={18} />
+                    <span>Pesan Terkirim!</span>
+                  </>
                 ) : status === 'error' ? (
-                  <><span>❌</span> Gagal Mengirim (Cek API Key)</>
+                  <>
+                    <IconAlert width={18} height={18} />
+                    <span>Gagal Mengirim (Cek API Key)</span>
+                  </>
                 ) : (
-                  <><span>🚀</span> Kirim Pesan</>
+                  <span>Kirim Pesan</span>
                 )}
               </button>
+
+              <div className="form-status-region" aria-live="polite" role="status">
+                {status === 'success' && (
+                  <p className="form-feedback form-feedback--success">
+                    <IconCheck width={16} height={16} />
+                    <span>Pesan Anda sudah diterima. Saya akan membalas secepatnya.</span>
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p className="form-feedback form-feedback--error" role="alert">
+                    <IconAlert width={16} height={16} />
+                    <span>
+                      Pengiriman gagal. Silakan coba lagi atau hubungi langsung via{' '}
+                      <a href={`mailto:${personalInfo.email}`}>Email</a> atau{' '}
+                      <a href={personalInfo.phone} target="_blank" rel="noopener noreferrer">
+                        WhatsApp
+                      </a>
+                      .
+                    </span>
+                  </p>
+                )}
+              </div>
             </form>
           </div>
         </div>

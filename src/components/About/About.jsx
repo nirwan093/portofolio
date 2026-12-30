@@ -1,84 +1,90 @@
-import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { personalInfo } from '../../data/portfolio';
 import './About.css';
 
 const INFO_ITEMS = [
-  { label: '📍 Lokasi', value: personalInfo.location },
-  { label: '🎓 Universitas', value: personalInfo.university },
-  { label: '📅 Kelulusan', value: `${personalInfo.graduationYear} (Expected)` },
-  { label: '💼 Status', value: personalInfo.status, green: true },
-  { label: '📧 Email', value: personalInfo.email, small: true },
-  { label: '📱 Phone', value: personalInfo.phoneDisplay },
+  { label: 'Lokasi', value: personalInfo.location },
+  { label: 'Universitas', value: personalInfo.university },
+  { label: 'Kelulusan', value: `${personalInfo.graduationYear} (Expected)` },
+  { label: 'Status', value: personalInfo.status, status: true },
+  {
+    label: 'Email',
+    value: personalInfo.email,
+    href: `mailto:${personalInfo.email}`,
+    external: false,
+  },
+  {
+    label: 'Phone',
+    value: personalInfo.phoneDisplay,
+    href: personalInfo.phone,
+    external: true,
+  },
 ];
 
 export default function About() {
-  const contentRef = useScrollReveal();
-
   return (
-    <section id="about" aria-label="About me" className="about-section">
+    <section id="about" aria-labelledby="about-heading" className="about-section">
       <div className="container">
-        <div className="about-fullwidth reveal" ref={contentRef}>
+        <div className="section-header">
+          <h2 id="about-heading" className="section-title">Who Am I?</h2>
+        </div>
 
-          {/* Header */}
-          <div className="about-header">
-            <span className="section-label">About Me</span>
-            <h2 className="section-title">Who Am I?</h2>
-          </div>
-
-          {/* Bio */}
-          <div className="about-desc">
-            {personalInfo.bio.map((paragraph, i) => (
-              <p key={i}>
-                {i === 0 && (
-                  <>
-                    <span className="about-highlight">Computer Engineering graduate</span>{' '}
-                    dari {personalInfo.university} (GPA {personalInfo.gpa}/{personalInfo.maxGpa})
-                    {' '}yang berspesialisasi di computer hardware, networking, dan digital forensics.
-                    {' '}Berpengalaman dalam troubleshooting sistem, IT support, serta membangun
-                    dan men-deploy web application untuk instansi pemerintahan dan rumah sakit.
-                  </>
-                )}
-                {i === 1 && (
-                  <>
-                    Combines technical support skills with web development ability
-                    to build reliable internal tools. Terbiasa bekerja di lingkungan
-                    yang menuntut ketelitian, kolaborasi tim, dan kemampuan
-                    problem-solving yang kuat.
-                  </>
-                )}
-                {i === 2 && (
-                  <>
-                    Di luar itu, saya pernah menjadi{' '}
-                    <span className="about-highlight">atlet esports profesional</span>{' '}
-                    tingkat nasional (PUBG Mobile), yang mengajarkan saya strategic
-                    thinking, kepemimpinan, dan mentalitas juara.
-                  </>
-                )}
+        <div className="about-layout">
+          <div className="about-narrative">
+            <div className="about-desc">
+              <p>
+                <span className="about-highlight">Computer Engineering graduate</span>{' '}
+                dari {personalInfo.university} (GPA {personalInfo.gpa}/{personalInfo.maxGpa})
+                {' '}yang berspesialisasi di computer hardware, networking, dan digital forensics.
+                {' '}Berpengalaman dalam troubleshooting sistem, IT support, serta membangun
+                dan men-deploy web application untuk instansi pemerintahan dan rumah sakit.
               </p>
-            ))}
+              <p>
+                Combines technical support skills with web development ability
+                to build reliable internal tools. Terbiasa bekerja di lingkungan
+                yang menuntut ketelitian, kolaborasi tim, dan kemampuan
+                problem-solving yang kuat.
+              </p>
+              <p>
+                Di luar itu, saya pernah menjadi{' '}
+                <span className="about-highlight">atlet esports profesional</span>{' '}
+                tingkat nasional (PUBG Mobile), yang mengajarkan saya strategic
+                thinking, kepemimpinan, dan mentalitas juara.
+              </p>
+            </div>
+
+            <div className="about-cta">
+              <a href="#contact" className="btn-primary">
+                <span>Let&apos;s Talk</span>
+              </a>
+            </div>
           </div>
 
-          {/* Info Grid */}
-          <div className="about-info-grid">
-            {INFO_ITEMS.map((item) => (
-              <div className="info-item" key={item.label}>
-                <span className="info-label">{item.label}</span>
-                <span
-                  className="info-value"
-                  style={{
-                    color: item.green ? '#4ade80' : undefined,
-                    fontSize: item.small ? '0.8rem' : undefined,
-                  }}
-                >
-                  {item.value}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <a href="#contact" className="btn-primary" style={{ display: 'inline-flex' }}>
-            <span>💬</span> Let&apos;s Talk
-          </a>
+          <aside className="about-dossier" aria-label="Profile details">
+            <dl className="about-info-list">
+              {INFO_ITEMS.map((item) => (
+                <div className="info-row" key={item.label}>
+                  <dt className="info-label">{item.label}</dt>
+                  <dd className="info-value-wrap">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="info-link"
+                        {...(item.external
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <span className={`info-value${item.status ? ' info-value--status' : ''}`}>
+                        {item.value}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </div>
     </section>

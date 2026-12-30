@@ -1,66 +1,137 @@
-import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { useState } from 'react';
 import { projects } from '../../data/portfolio';
+import { stripLeadingEmoji } from '../../utils/text';
+import { IconChevronDown, IconFileText, IconArrowUpRight } from '../Icons/Icons';
 import './Projects.css';
 
-function ProjectCard({ project, delay }) {
-  const ref = useScrollReveal({ threshold: 0.1 });
+function ProjectRow({ project, isOpen, onToggle }) {
+  const panelId = `project-panel-${project.id}`;
+  const cleanType = stripLeadingEmoji(project.type);
 
   return (
-    <div
-      className="project-card reveal"
-      ref={ref}
-      style={{ transitionDelay: `${delay * 120}ms` }}
-    >
-      <div className="project-card-header">
-        <div className="project-type">{project.type}</div>
-        <div className="project-title">{project.title}</div>
-        <span className="project-role">{project.role}</span>
-      </div>
+    <article className={`project-row${isOpen ? ' is-open' : ''}`}>
+      <div className="project-row-summary">
+        <div className="project-meta-rail">
+          <span className="project-type">{cleanType}</span>
+          <span className="project-points-count">{project.features.length} poin detail</span>
+        </div>
 
-      <div className="project-body">
-        {project.description && (
-          <p className="project-desc">{project.description}</p>
-        )}
-        <ul className="project-features">
-          {project.features.map((f, i) => (
-            <li key={i}>{f}</li>
-          ))}
-        </ul>
-        {project.certificate && (
-          <div className="project-certificate-link" style={{ marginTop: '16px' }}>
-            <a href={project.certificate} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ padding: '8px 16px', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-              <span>📜</span> Lihat Hak Cipta
+        <div className="project-main">
+          <h3 className="project-title">{project.title}</h3>
+          <p className="project-role">{project.role}</p>
+          <ul className="project-tech" aria-label={`Tech stack for ${project.title}`}>
+            {project.techStack.map((tech) => (
+              <li className="project-tech-tag" key={tech}>
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="project-actions">
+          {project.certificate && (
+            <a
+              href={project.certificate}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-cert-link"
+            >
+              <IconFileText width={16} height={16} />
+              <span>Lihat Hak Cipta</span>
+              <IconArrowUpRight width={15} height={15} />
             </a>
-          </div>
-        )}
-      </div>
+          )}
 
-      <div className="project-card-footer">
-        <div className="project-tech">
-          {project.techStack.map((t) => (
-            <span className="project-tech-tag" key={t}>{t}</span>
-          ))}
+          <button
+            type="button"
+            className="project-toggle"
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            onClick={onToggle}
+          >
+            <span>{isOpen ? 'Tutup detail' : 'Lihat detail'}</span>
+            <span className="sr-only"> {project.title}</span>
+            <IconChevronDown className="project-toggle-icon" width={16} height={16} />
+          </button>
         </div>
       </div>
-    </div>
+
+      <div
+        id={panelId}
+        className="project-details"
+        hidden={!isOpen}
+      >
+        <div className="project-details-inner">
+          {project.description && (
+            <p className="project-desc">{project.description}</p>
+          )}
+          <ul className="project-features">
+            {project.features.map((feature, index) => (
+              <li key={index}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
   );
 }
 
 export default function Projects() {
-  const headerRef = useScrollReveal();
+  const [openIds, setOpenIds] = useState(() => new Set());
+
+  const allOpen = openIds.size === projects.length;
+
+  const toggleProject = (id) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    if (allOpen) {
+      setOpenIds(new Set());
+    } else {
+      setOpenIds(new Set(projects.map((p) => p.id)));
+    }
+  };
 
   return (
-    <section id="projects" aria-label="Projects" className="projects-section">
+    <section id="projects" aria-labelledby="projects-heading" className="projects-section">
       <div className="container">
-        <div className="section-header reveal" ref={headerRef}>
-          <span className="section-label">My Work</span>
-          <h2 className="section-title">Featured Projects</h2>
-          <p className="section-subtitle">Project-project yang telah saya kerjakan dalam pengalaman nyata.</p>
+        <div className="section-header">
+          <div className="section-header-row">
+            <div>
+              <h2 id="projects-heading" className="section-title">Featured Projects</h2>
+              <p className="section-subtitle">
+                Project-project yang telah saya kerjakan dalam pengalaman nyata.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="projects-toggle-all"
+              aria-expanded={allOpen}
+              onClick={toggleAll}
+            >
+              {allOpen ? 'Tutup semua detail' : 'Buka semua detail'}
+            </button>
+          </div>
         </div>
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} delay={i} />
+        <div className="projects-dossier">
+          {projects.map((project) => (
+            <ProjectRow
+              key={project.id}
+              project={project}
+              isOpen={openIds.has(project.id)}
+              onToggle={() => toggleProject(project.id)}
+            />
           ))}
         </div>
       </div>

@@ -1,4 +1,3 @@
-import ParticleCanvas from './components/ParticleCanvas/ParticleCanvas';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -9,15 +8,16 @@ import Education from './components/Education/Education';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import BackToTop from './components/BackToTop/BackToTop';
-import './App.css';
 
 export default function App() {
   return (
     <>
-      <ParticleCanvas />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <div className="content-wrapper">
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <About />
           <Skills />
