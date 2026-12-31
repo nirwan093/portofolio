@@ -1,66 +1,85 @@
-import { education, forensicsCourse } from '../../data/portfolio';
+import { education, forensicsCourse, personalInfo } from '../../data/portfolio';
+import Reveal from '../Reveal/Reveal';
+import GlassCard from '../GlassCard/GlassCard';
 import { IconGraduation, IconSearch } from '../Icons/Icons';
 import './Education.css';
 
+const GPA_PERCENT = Math.min(
+  100,
+  Math.max(0, (Number(personalInfo.gpa) / Number(personalInfo.maxGpa)) * 100)
+);
+
 export default function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="education-section">
+    <section id="education" aria-labelledby="education-heading">
       <div className="container">
-        <div className="section-header">
-          <h2 id="education-heading" className="section-title">Education</h2>
-          <p className="section-subtitle">
-            Latar belakang pendidikan formal dan pencapaian akademik saya.
-          </p>
-        </div>
+        <Reveal className="section-header">
+          <div>
+            <div className="section-eyebrow">05 / Academic</div>
+            <h2 id="education-heading" className="section-title">Education</h2>
+            <p className="section-subtitle">
+              Latar belakang pendidikan formal dan pencapaian akademik saya.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="education-grid">
-          <article className="edu-card">
-            <div className="edu-card-top">
-              <div className="edu-heading-row">
-                <span className="edu-icon-badge" aria-hidden="true">
-                  <IconGraduation width={18} height={18} />
-                </span>
-                <h3 className="edu-university">{education.university}</h3>
+        <div className="edu-grid">
+          <GlassCard as="article" className="edu-card">
+            <div className="edu-top">
+              <div className="edu-title-wrap">
+                <div className="edu-icon" aria-hidden="true">
+                  <IconGraduation width={22} height={22} />
+                </div>
+                <div>
+                  <h3>{education.university}</h3>
+                  <div className="edu-degree">{education.degree}</div>
+                  <div className="edu-period">{education.period}</div>
+                </div>
               </div>
-              <p className="edu-degree">{education.degree}</p>
-              <p className="edu-period">{education.period}</p>
             </div>
 
-            <dl className="edu-details">
-              {education.details.map((d) => (
-                <div className="edu-detail-row" key={d.label}>
-                  <dt className="edu-detail-label">{d.label}</dt>
-                  <dd className="edu-detail-value">{d.value}</dd>
+            <dl className="edu-meta-list">
+              {education.details.map((detail) => (
+                <div className="edu-meta-row" key={detail.label}>
+                  <dt>{detail.label}</dt>
+                  <dd>
+                    {detail.value}
+                    {detail.label === 'GPA' && (
+                      <div className="gpa-bar-wrap" aria-hidden="true">
+                        <div
+                          className="gpa-bar-fill"
+                          style={{ width: `${GPA_PERCENT.toFixed(2)}%` }}
+                        />
+                      </div>
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
-          </article>
+          </GlassCard>
 
-          <article className="forensics-card">
-            <div className="forensics-card-header">
-              <div className="forensics-heading-group">
-                <div className="edu-heading-row">
-                  <span className="edu-icon-badge" aria-hidden="true">
-                    <IconSearch width={18} height={18} />
-                  </span>
-                  <h3 className="forensics-title">{forensicsCourse.title}</h3>
+          <GlassCard as="article" className="edu-card">
+            <div className="edu-top">
+              <div className="edu-title-wrap">
+                <div className="edu-icon edu-icon--emerald" aria-hidden="true">
+                  <IconSearch width={22} height={22} />
                 </div>
-                <p className="forensics-meta">
-                  <span>{forensicsCourse.institution}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>{forensicsCourse.period}</span>
-                </p>
+                <div>
+                  <h3>{forensicsCourse.title}</h3>
+                  <div className="edu-period">
+                    {forensicsCourse.institution} / {forensicsCourse.period}
+                  </div>
+                </div>
               </div>
-
-              <span className="forensics-grade-badge">{forensicsCourse.grade}</span>
+              <span className="grade-badge">{forensicsCourse.grade}</span>
             </div>
 
-            <ul className="forensics-highlights">
+            <ul className="timeline-bullets">
               {forensicsCourse.highlights.map((highlight, index) => (
                 <li key={index}>{highlight}</li>
               ))}
             </ul>
-          </article>
+          </GlassCard>
         </div>
       </div>
     </section>

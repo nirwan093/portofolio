@@ -15,7 +15,7 @@ export const personalInfo = {
   university: "Telkom University",
   gpa: "3.29",
   maxGpa: "4.00",
-  graduationYear: "Aug 2026",
+  graduationYear: "September 2026",
   status: "Open to Work",
   linkedin: "https://www.linkedin.com/in/nirwan-dinata-7291b6335/",
   github: "https://github.com/nirwan093/",
@@ -36,7 +36,7 @@ export const typedPhrases = [
 ];
 
 export const stats = [
-  { label: "Projects", value: 3, suffix: "+" },
+  { label: "Projects", value: 6, suffix: "+" },
   { label: "Years Coding", value: 3, suffix: "+" },
   { label: "GPA", value: 3.29, suffix: "/4.00", decimals: 2 },
 ];
@@ -166,7 +166,7 @@ export const projects = [
   {
     id: "rsuin-itam",
     type: "🏥 Healthcare System",
-    title: "RS UIN IT Assets Management (RSUIN ITAM)",
+    title: "RS UIN IT Assets Management",
     role: "Fullstack Web Developer - RS UIN Syarif Hidayatullah Jakarta",
     description: "",
     features: [
@@ -290,7 +290,7 @@ export const education = {
   icon: "🎓",
   university: "Telkom University",
   degree: "Bachelor of Computer Engineering",
-  period: "Jul 2022 – Aug 2026",
+  period: "Jul 2022 – Sep 2026",
   details: [
     { label: "Focus", value: "Digital Forensics, Computer Hardware & Networking" },
     { label: "GPA", value: "3.29 / 4.00" },

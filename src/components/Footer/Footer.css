@@ -1,7 +1,16 @@
+/* =========================================================
+   FOOTER
+   ========================================================= */
 .site-footer {
-  padding-block: 2rem;
-  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
+  padding: 32px 0 42px;
+  background: rgba(5, 8, 17, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .site-footer {
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .footer-inner {
@@ -9,87 +18,27 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 18px;
 }
 
-.footer-brand {
+.footer-left {
   display: flex;
   align-items: center;
+  gap: 16px;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
 }
 
 .footer-logo {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-mono);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  color: var(--text-primary);
-  text-decoration: none;
+  font-size: 1.15rem;
 }
 
-.footer-logo-dot {
-  color: var(--accent);
-}
-
-.footer-text {
+.footer-copy {
+  font-size: 0.84rem;
   color: var(--text-muted);
-  font-size: 0.9rem;
 }
 
-.footer-text span {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.footer-controls {
+.footer-links {
   display: flex;
-  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.footer-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.footer-social-link,
-.footer-motion-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-raised);
-  border: 1px solid var(--border-subtle);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.footer-social-link:hover,
-.footer-motion-btn:hover {
-  border-color: var(--accent);
-  background-color: var(--accent-tint);
-  color: var(--accent);
-}
-
-@media (max-width: 720px) {
-  .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }

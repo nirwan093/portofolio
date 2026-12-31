@@ -1,0 +1,86 @@
+/* =========================================================
+   3-LAYER ANIMATED BACKGROUND (AURORA + DOT GRID + NETWORK)
+   ========================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#network-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  will-change: transform;
+  opacity: 0.6;
+}
+
+.orb-1 {
+  width: 640px;
+  height: 640px;
+  top: -190px;
+  left: -130px;
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+  animation: floatOrb1 22s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 590px;
+  height: 590px;
+  top: 26%;
+  right: -170px;
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+  animation: floatOrb2 26s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 560px;
+  height: 560px;
+  bottom: -170px;
+  left: 22%;
+  background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+  animation: floatOrb3 24s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(110px, 75px, 0) scale(1.12); }
+  100% { transform: translate3d(40px, 145px, 0) scale(0.95); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-120px, -60px, 0) scale(1.08); }
+  100% { transform: translate3d(-60px, 90px, 0) scale(0.94); }
+}
+
+@keyframes floatOrb3 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(90px, -80px, 0) scale(1.1); }
+  100% { transform: translate3d(-80px, -30px, 0) scale(0.96); }
+}
+
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb {
+    animation: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { IconMenu, IconClose } from '../Icons/Icons';
+import { IconSun, IconMoon, IconMenu, IconClose } from '../Icons/Icons';
 import './Navbar.css';
 
 const NAV_ITEMS = [
@@ -10,127 +10,152 @@ const NAV_ITEMS = [
   { id: 'education', label: 'Education' },
 ];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('');
+const SPY_SECTION_IDS = [...NAV_ITEMS.map((item) => item.id), 'contact'];
+
+export default function Navbar({ theme, onToggleTheme }) {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const headerRef = useRef(null);
-  const toggleBtnRef = useRef(null);
+  const navRef = useRef(null);
+  const menuBtnRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 16);
-      const nearBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 40;
+    const updateOnScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
+
+      const nearBottom = window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40;
       if (nearBottom) {
-        setActive('contact');
+        setActiveSection('contact');
+        return;
       }
+
+      let currentId = '';
+      for (const id of SPY_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && scrollTop >= el.offsetTop - 160) {
+          currentId = id;
+        }
+      }
+      setActiveSection(currentId);
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    updateOnScroll();
+    window.addEventListener('scroll', updateOnScroll, { passive: true });
+    window.addEventListener('resize', updateOnScroll, { passive: true });
 
-  useEffect(() => {
-    const sectionIds = [...NAV_ITEMS.map((i) => i.id), 'contact'];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.25, 0.5] }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', updateOnScroll);
+      window.removeEventListener('resize', updateOnScroll);
+    };
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
 
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
         setMenuOpen(false);
-        toggleBtnRef.current?.focus();
+        menuBtnRef.current?.focus();
       }
     };
 
-    const onPointerDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
+    const handlePointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
         setMenuOpen(false);
       }
     };
 
-    document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
     };
   }, [menuOpen]);
 
-  const handleNavClick = () => setMenuOpen(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header
-      ref={headerRef}
-      className={`site-header${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}
-    >
-      <nav className="nav-container" aria-label="Primary">
-        <a href="#hero" className="nav-logo" onClick={handleNavClick}>
-          ND<span className="nav-logo-dot">.</span>
-        </a>
+    <>
+      <div
+        className="scroll-progress"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
 
-        <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="nav-menu">
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
+      <header className="navbar-wrap">
+        <nav ref={navRef} className="navbar" aria-label="Main Navigation">
+          <a href="#top" className="nav-logo" onClick={closeMenu}>
+            ND<span>.</span>
+          </a>
+
+          <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="navLinks">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? 'active' : undefined}
+                  aria-current={activeSection === item.id ? 'location' : undefined}
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li className="nav-mobile-contact">
               <a
-                href={`#${item.id}`}
-                className={active === item.id ? 'active' : undefined}
-                aria-current={active === item.id ? 'location' : undefined}
-                onClick={handleNavClick}
+                href="#contact"
+                className={activeSection === 'contact' ? 'active' : undefined}
+                aria-current={activeSection === 'contact' ? 'location' : undefined}
+                onClick={closeMenu}
               >
-                {item.label}
+                Contact
               </a>
             </li>
-          ))}
-          <li>
+          </ul>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              title="Ganti Tema Dark/Light"
+              aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
+              aria-pressed={theme === 'light'}
+            >
+              {theme === 'dark' ? (
+                <IconSun width={18} height={18} />
+              ) : (
+                <IconMoon width={18} height={18} />
+              )}
+            </button>
+
             <a
               href="#contact"
-              className={`nav-cta${active === 'contact' ? ' active' : ''}`}
-              aria-current={active === 'contact' ? 'location' : undefined}
-              onClick={handleNavClick}
+              className="btn btn-primary nav-cta"
+              aria-current={activeSection === 'contact' ? 'location' : undefined}
             >
               Contact
             </a>
-          </li>
-        </ul>
 
-        <button
-          ref={toggleBtnRef}
-          type="button"
-          className="nav-hamburger"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="nav-menu"
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          {menuOpen ? <IconClose width={20} height={20} /> : <IconMenu width={20} height={20} />}
-          <span className="nav-hamburger-label">{menuOpen ? 'Close' : 'Menu'}</span>
-        </button>
-      </nav>
-    </header>
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="mobile-menu-btn"
+              aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-expanded={menuOpen}
+              aria-controls="navLinks"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <IconClose width={20} height={20} /> : <IconMenu width={20} height={20} />}
+            </button>
+          </div>
+        </nav>
+      </header>
+    </>
   );
 }
